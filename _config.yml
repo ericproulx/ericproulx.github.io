@@ -32,8 +32,17 @@ github_username:  ericproulx
 theme: minima
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
   - jekyll-email-protect
 
+sass:
+  # Minified CSS; source maps only for local development.
+  style: compressed
+  sourcemap: development
+  # minima 2.5 uses Sass features that Dart Sass deprecates; hide those warnings.
+  quiet_deps: true
+  silence_deprecations:
+    - import
 
 # Exclude from processing.
 # The following items will not be processed, by default.
@@ -47,9 +56,6 @@ exclude:
  - .sass-cache/
  - .jekyll-cache/
  - .idea/
- - docker/
- - docker-compose.yml
- - gemfiles/
  - Gemfile
  - Gemfile.lock
  - node_modules/
