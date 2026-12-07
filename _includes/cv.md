@@ -32,7 +32,7 @@ May 2025 – present · Paris, France
 
 ### Staff Developer · [Petal](https://www.petal-health.com/)
 
-Aug 2014 – 2025 · Québec, Canada · Paris, France
+Aug 2014 – May 2025 · Québec, Canada · Paris, France
 
 *Healthcare software (formerly PetalMD): physician scheduling and patient appointment booking.*
 
