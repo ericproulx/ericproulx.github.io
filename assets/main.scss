@@ -1,0 +1,230 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@import "minima";
+
+// Dark-mode toggle in the header (_includes/header.html)
+.dark-mode-button {
+  float: right;
+  margin-left: $spacing-unit * 0.5;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  line-height: $base-line-height * $base-font-size * 2.25;
+  cursor: pointer;
+
+  .fa + .fa {
+    margin-left: 6px;
+  }
+}
+
+@include media-query($on-palm) {
+  // Keep clear of minima's mobile menu button when the header has page links
+  .site-header .wrapper:has(.site-nav) .dark-mode-button {
+    margin-right: 44px;
+  }
+}
+
+// Curriculum vitae (_layouts/cv.html)
+.cv {
+  // Photo beside the name, tagline and contact row; stacked on phones
+  .cv-header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-unit;
+    margin-bottom: $spacing-unit;
+
+    @include media-query($on-palm) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-unit * 0.5;
+    }
+  }
+
+  .cv-photo {
+    flex: none;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+
+    @include media-query($on-palm) {
+      width: 112px;
+      height: 112px;
+    }
+  }
+
+  .cv-name {
+    @include relative-font-size(2.625);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: $spacing-unit * 0.25;
+
+    @include media-query($on-laptop) {
+      @include relative-font-size(2.25);
+    }
+  }
+
+  .cv-tagline {
+    @include relative-font-size(1.125);
+    color: $grey-color-dark;
+    margin-bottom: $spacing-unit * 0.5;
+  }
+
+  .cv-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px $spacing-unit * 0.75;
+    margin: 0;
+    list-style: none;
+    color: $grey-color;
+
+    li {
+      margin: 0;
+    }
+
+    > li > i {
+      margin-right: 6px;
+    }
+  }
+
+  h2 {
+    @include relative-font-size(1.125);
+    margin-top: $spacing-unit * 1.5;
+    padding-bottom: 4px;
+    border-bottom: 1px solid $grey-color-light;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    @include relative-font-size(1.25);
+    font-weight: 600;
+    margin-bottom: 0;
+  }
+
+  // Dates and place: the line right after a job title (no class, so the
+  // Markdown in _includes/cv.md stays plain for llms.txt)
+  h3 + p {
+    color: $grey-color;
+    font-size: $small-font-size;
+    margin-bottom: $spacing-unit * 0.5;
+  }
+
+  h4 {
+    font-weight: 600;
+    color: $grey-color-dark;
+    margin: $spacing-unit * 0.5 0 5px;
+  }
+
+  li {
+    margin-bottom: 5px;
+  }
+}
+
+// Social links as a row of icons (_includes/social.html): CV header and footer
+.social-icons {
+  display: inline-flex;
+  gap: $spacing-unit * 0.5;
+  margin: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    font-size: 1.25em;
+    text-decoration: none;
+  }
+}
+
+// Text that screen readers and text extractors (such as AI tools) get, hidden on screen
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Print a clean CV (or save it as PDF) from the browser
+@media print {
+  @page {
+    margin: 1.25cm;
+  }
+
+  .site-header,
+  .site-footer {
+    display: none;
+  }
+
+  .page-content {
+    padding: 0;
+  }
+
+  .wrapper {
+    max-width: none;
+    padding: 0;
+  }
+
+  // Tighter vertical rhythm than on screen, to keep the CV to two pages
+  body {
+    background: none;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  .cv .cv-photo {
+    width: 3cm;
+    height: 3cm;
+  }
+
+  .cv .cv-header {
+    margin-bottom: $spacing-unit * 0.5;
+  }
+
+  .cv h4 {
+    margin-top: $spacing-unit * 0.35;
+  }
+
+  .cv .cv-name {
+    font-size: 24pt;
+  }
+
+  .cv h2 {
+    margin-top: $spacing-unit * 0.5;
+    margin-bottom: $spacing-unit * 0.35;
+  }
+
+  .cv p,
+  .cv ul {
+    margin-bottom: $spacing-unit * 0.35;
+  }
+
+  .cv .cv-tagline,
+  .cv h3 + p {
+    margin-bottom: $spacing-unit * 0.25;
+  }
+
+  a,
+  a:visited {
+    color: inherit;
+  }
+
+  // Keep headings, dates and a list's intro line on the same page as what follows them
+  .cv h2,
+  .cv h3,
+  .cv h4,
+  .cv h3 + p,
+  .cv p:has(+ ul) {
+    break-after: avoid;
+  }
+
+  .cv li {
+    margin-bottom: 2px;
+    break-inside: avoid;
+  }
+}
