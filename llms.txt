@@ -1,0 +1,15 @@
+---
+# Markdown copy of the CV for LLMs and AI agents (https://llmstxt.org).
+# The CV text is in _includes/cv.md, shared with the web page.
+---
+# Eric Proulx
+
+> {{ site.description }}
+
+- Location: Paris, France
+- Website: {{ "/" | absolute_url }}
+- GitHub: https://github.com/{{ site.github_username }}
+- LinkedIn: https://www.linkedin.com/in/{{ site.linkedin_username }}
+- Last updated: {{ site.time | date: "%Y-%m-%d" }}
+
+{% include cv.md %}

@@ -1,6 +1,10 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/darkreader@4.9.135/darkreader.min.js"></script>
 <script src="/assets/js/color-scheme.js"></script>
+<link rel="alternate" type="text/markdown" href="{{ "/llms.txt" | relative_url }}" title="CV in Markdown, for LLMs">
+{%- if page.json_ld %}
+<script type="application/ld+json">{{ page.json_ld | jsonify }}</script>
+{%- endif %}
 {% if page.mermaid %}
   {% include mermaid.html %}
 {% endif %}
